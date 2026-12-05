@@ -1,11 +1,5 @@
-const firebaseConfig = {
-  apiKey: "AIzaSyDELcVAdHAcm7xMWEGXv6-UYVobmNKOZjo",
-  authDomain: "rajkumar-social.firebaseapp.com",
-  projectId: "rajkumar-social",
-  storageBucket: "rajkumar-social.firebasestorage.app",
-  messagingSenderId: "134459782541",
-  appId: "1:134459782541:web:af9740df01cce3aa89b9c4"
-};<!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
@@ -13,154 +7,243 @@ const firebaseConfig = {
 <title>Rajkumar Social</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f5f5f5;font-family:Arial,sans-serif;color:#222}
-header{background:#d71920;color:white;padding:17px;font-size:23px;font-weight:bold;position:sticky;top:0}
-header span{font-size:12px;display:block;margin-top:4px}
-nav{display:flex;justify-content:space-around;background:white;padding:13px 2px;position:sticky;top:65px}
-nav button{border:0;background:white;color:#c91420;font-weight:bold;font-size:13px}
-main{max-width:600px;margin:auto;padding:12px}
-h3{margin:12px 0}
-.stories{display:flex;gap:12px;overflow:auto;background:white;padding:14px;border-radius:12px}
-.story{min-width:65px;text-align:center;font-size:12px}
-.circle{width:55px;height:55px;border-radius:50%;background:#d71920;color:white;display:grid;place-items:center;font-size:22px;margin:auto auto 6px}
-.card{background:white;border-radius:12px;margin:14px 0;padding:14px}
-input,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;margin:7px 0}
-.action{background:#d71920;color:white;border:0;padding:11px 16px;border-radius:8px;font-weight:bold}
-.postmedia{width:100%;max-height:400px;object-fit:contain;background:#eee;margin-top:10px}
-.post{background:white;border-radius:12px;padding:14px;margin:14px 0}
-.muted{color:#777;font-size:13px}
-.bottom{background:white;padding:15px;text-align:center;color:#d71920;font-weight:bold}
+body{margin:0;background:#f3f3f3;font-family:Arial,sans-serif;color:#222}
+header{background:#df101b;color:white;padding:20px}
+header h1{margin:0}
+nav{display:flex;justify-content:space-around;background:white;padding:15px;flex-wrap:wrap}
+nav a{color:#df101b;text-decoration:none;font-weight:bold}
+main{max-width:750px;margin:auto;padding:12px}
+.card{background:white;padding:18px;margin:14px 0;border-radius:16px}
+input,textarea,button{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:9px;font-size:16px}
+button{background:#df101b;color:white;border:0;font-weight:bold}
+button:disabled{opacity:.5}
+.post{background:white;padding:16px;margin:14px 0;border-radius:14px}
+.post img{width:100%;max-height:500px;object-fit:contain;margin-top:10px}
+.small{color:#777;font-size:13px}
+footer{text-align:center;padding:25px;color:#df101b}
 </style>
 </head>
 <body>
-<header>▶ Rajkumar Social
-<span>अपनी दुनिया, अपनी पहचान ❤️</span></header>
+
+<header>
+<h1>▶ Rajkumar Social ❤️</h1>
+<p>अपनी दुनिया, अपनी पहचान</p>
+</header>
 
 <nav>
-<button onclick="show('home')">होम</button>
-<button onclick="show('shorts')">शॉर्ट्स</button>
-<button onclick="show('upload')">अपलोड +</button>
-<button onclick="show('live')">🔴 लाइव</button>
-<button onclick="show('profile')">प्रोफाइल</button>
+<a href="#home">होम</a>
+<a href="#stories">स्टोरी</a>
+<a href="#upload">अपलोड +</a>
+<a href="#profile">प्रोफाइल</a>
 </nav>
 
-<main id="home">
-<h3>स्टोरी देखें ❤️</h3>
-<div class="stories">
-<div class="story"><div class="circle">+</div>आपकी स्टोरी</div>
-<div class="story"><div class="circle">👤</div>दोस्त</div>
-<div class="story"><div class="circle">❤️</div>Creator</div>
-<div class="story"><div class="circle">🎬</div>वीडियो</div>
-</div>
-
-<div class="card">
-<h3>क्या नया शेयर करेंगे?</h3>
-<textarea id="caption" placeholder="कुछ लिखिए..."></textarea>
-<input type="file" id="file" accept="image/*,video/*">
-<button class="action" onclick="publish()">पोस्ट शेयर करें</button>
-</div>
-
-<h3>आपकी फीड</h3>
-<div id="feed">
-<div class="post">
-<b>Rajkumar Social</b>
-<p>आपका स्वागत है! ❤️</p>
-<p class="muted">आपकी अपनी सोशल मीडिया दुनिया।</p>
-<button class="action" onclick="like(this)">❤️ लाइक 0</button>
-</div>
-</div>
-</main>
-
-<section id="shorts" hidden>
-<main><h3>🎬 शॉर्ट वीडियो</h3>
-<p>यहाँ छोटे वीडियो दिखेंगे। वीडियो अपलोड करने के लिए अपलोड पर जाएँ।</p></main>
+<main>
+<section class="card" id="profile">
+<h2>Login / Signup</h2>
+<input id="email" type="email" placeholder="अपना ईमेल लिखें">
+<input id="password" type="password" placeholder="पासवर्ड लिखें">
+<button id="signupBtn">नया अकाउंट बनाएँ</button>
+<button id="loginBtn">Login करें</button>
+<button id="logoutBtn" hidden>Logout</button>
+<p id="status">अभी Login नहीं है।</p>
 </section>
 
-<section id="upload" hidden>
-<main><h3>अपलोड करें</h3>
-<p>अपनी फोटो या वीडियो चुनकर पोस्ट करें।</p>
-<button class="action" onclick="show('home')">पोस्ट बनाएँ</button>
-</main>
+<section class="card" id="upload">
+<h2>क्या नया शेयर करेंगे? ❤️</h2>
+<textarea id="caption" rows="3" placeholder="कुछ लिखिए..."></textarea>
+<input id="photo" type="file" accept="image/*">
+<button id="shareBtn">पोस्ट शेयर करें</button>
+<p id="message"></p>
 </section>
 
-<section id="live" hidden>
-<main><h3>🔴 लाइव स्ट्रीमिंग</h3>
-<p>लाइव स्ट्रीमिंग की सुविधा अगले वर्जन में सर्वर जोड़कर शुरू होगी।</p>
-</main>
+<section id="home">
+<h2>आपकी फीड ❤️</h2>
+<div id="posts">पोस्ट लोड हो रही हैं...</div>
 </section>
 
-<section id="profile" hidden>
-<main><h3>👤 Rajkumar Social प्रोफाइल</h3>
-<p>नाम: Rajkumar</p>
-<p>प्लेटफॉर्म: Rajkumar Social</p>
-<p>अपनी पहचान, अपनी दुनिया ❤️</p>
-</main>
+<section class="card" id="stories">
+<h2>स्टोरी देखें ❤️</h2>
+<p>स्टोरी फीचर अगले अपडेट में जोड़ा जाएगा।</p>
 </section>
+</main>
 
-<div class="bottom">Rajkumar Social © 2026</div>
+<footer>Rajkumar Social © 2026</footer>
 
-<script>
-function show(id){
-['home','shorts','upload','live','profile'].forEach(x=>{
-document.getElementById(x).hidden=x!==id;
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {
+ getAuth, createUserWithEmailAndPassword,
+ signInWithEmailAndPassword, signOut,
+ onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+import {
+ getFirestore, collection, addDoc,
+ query, orderBy, onSnapshot, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+import {
+ getStorage, ref, uploadBytes, getDownloadURL
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
+
+// पुराने Firebase प्रोजेक्ट की Config
+const firebaseConfig = {
+ apiKey: "AIzaSyDELcVAdHACm7xMWEGXv6-UYVobmNKOZjo",
+ authDomain: "rajkumar-social.firebaseapp.com",
+ projectId: "rajkumar-social",
+ storageBucket: "rajkumar-social.firebasestorage.app",
+ messagingSenderId: "134459782541",
+ appId: "1:134459782541:web:af9740df01cce3aa89b9c4"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const storage = getStorage(app);
+
+const el = id => document.getElementById(id);
+
+el("signupBtn").addEventListener("click", async () => {
+ try {
+  await createUserWithEmailAndPassword(
+   auth, el("email").value.trim(), el("password").value
+  );
+  alert("आपका अकाउंट बन गया!");
+ } catch(error) {
+  alert("Signup Error: " + error.message);
+ }
 });
-}
-function like(btn){
-let n=Number(btn.dataset.likes||0)+1;
-btn.dataset.likes=n;
-btn.innerText='❤️ लाइक '+n;
-}
-function publish(){
-let text=document.getElementById('caption').value;
-let file=document.getElementById('file').files[0];
-if(!text&&!file){alert('पहले कुछ लिखें या फोटो/वीडियो चुनें');return;}
-let post=document.createElement('div');
-post.className='post';
-let title=document.createElement('b');
-title.innerText='Rajkumar Social';
-post.appendChild(title);
-if(text){
-let p=document.createElement('p');
-p.textContent=text;
-post.appendChild(p);
-}
-if(file){
-let url=URL.createObjectURL(file);
-let media=document.createElement(file.type.startsWith('video/')?'video':'img');
-media.src=url;
-media.className='postmedia';
-if(media.tagName==='VIDEO')media.controls=true;
-post.appendChild(media);
-}
-let btn=document.createElement('button');
-btn.className='action';
-btn.innerText='❤️ लाइक 0';
-btn.onclick=function(){like(btn)};
-post.appendChild(btn);
-document.getElementById('feed').prepend(post);
-document.getElementById('caption').value='';
-document.getElementById('file').value='';
-show('home');
-}
+
+el("loginBtn").addEventListener("click", async () => {
+ try {
+  await signInWithEmailAndPassword(
+   auth, el("email").value.trim(), el("password").value
+  );
+  alert("Login सफल!");
+ } catch(error) {
+  alert("Login Error: " + error.message);
+ }
+});
+
+el("logoutBtn").addEventListener("click", async () => {
+ try {
+  await signOut(auth);
+ } catch(error) {
+  alert(error.message);
+ }
+});
+
+onAuthStateChanged(auth, user => {
+ el("logoutBtn").hidden = !user;
+ el("status").textContent = user
+  ? "Login है: " + user.email
+  : "अभी Login नहीं है।";
+});
+
+el("shareBtn").addEventListener("click", async () => {
+ const user = auth.currentUser;
+ const file = el("photo").files[0];
+ const captionText = el("caption").value.trim();
+
+ if (!user) {
+  alert("पहले Login करें।");
+  return;
+ }
+
+ if (!file && !captionText) {
+  alert("कुछ लिखें या फोटो चुनें।");
+  return;
+ }
+
+ if (file && !file.type.startsWith("image/")) {
+  alert("कृपया फोटो चुनें।");
+  return;
+ }
+
+ if (file && file.size > 5 * 1024 * 1024) {
+  alert("फोटो 5 MB से छोटी रखें।");
+  return;
+ }
+
+ const button = el("shareBtn");
+ button.disabled = true;
+ el("message").textContent = "पोस्ट अपलोड हो रही है...";
+
+ try {
+  let imageUrl = "";
+
+  if (file) {
+   const fileRef = ref(
+    storage,
+    "posts/" + user.uid + "/" + Date.now()
+   );
+   await uploadBytes(fileRef, file);
+   imageUrl = await getDownloadURL(fileRef);
+  }
+
+  await addDoc(collection(db, "posts"), {
+   uid: user.uid,
+   email: user.email,
+   caption: captionText,
+   image: imageUrl,
+   createdAt: serverTimestamp()
+  });
+
+  el("caption").value = "";
+  el("photo").value = "";
+  el("message").textContent = "पोस्ट शेयर हो गई! ❤️";
+
+ } catch(error) {
+  el("message").textContent = "Error: " + error.message;
+ } finally {
+  button.disabled = false;
+ }
+});
+
+// पोस्ट फीड
+const postQuery = query(
+ collection(db, "posts"),
+ orderBy("createdAt", "desc")
+);
+
+onSnapshot(postQuery, snapshot => {
+ const feed = el("posts");
+ feed.replaceChildren();
+
+ if (snapshot.empty) {
+  feed.textContent = "अभी कोई पोस्ट नहीं है।";
+  return;
+ }
+
+ snapshot.forEach(document => {
+  const data = document.data();
+  const card = document.createElement("article");
+  card.className = "post";
+
+  const author = document.createElement("b");
+  author.textContent = data.email || "Creator";
+  card.appendChild(author);
+
+  const caption = document.createElement("p");
+  caption.textContent = data.caption || "";
+  card.appendChild(caption);
+
+  if (data.image) {
+   const img = document.createElement("img");
+   img.src = data.image;
+   img.alt = "पोस्ट फोटो";
+   img.loading = "lazy";
+   card.appendChild(img);
+  }
+
+  feed.appendChild(card);
+ });
+}, error => {
+ el("posts").textContent = "Feed Error: " + error.message;
+});
+
 </script>
 </body>
 </html>
-<script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
-
-  // Your web app's Firebase configuration
-  const firebaseConfig = {
-    apiKey: "AIzaSyDELcVAdHAcm7xMWEGXv6-UYVobmNKOZjo",
-    authDomain: "rajkumar-social.firebaseapp.com",
-    projectId: "rajkumar-social",
-    storageBucket: "rajkumar-social.firebasestorage.app",
-    messagingSenderId: "134459782541",
-    appId: "1:134459782541:web:af9740df01cce3aa89b9c4"
-  };
-
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-</script>
