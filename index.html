@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rajkumar Social</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5f5;font-family:Arial,sans-serif;color:#222}
+header{background:#d71920;color:white;padding:17px;font-size:23px;font-weight:bold;position:sticky;top:0}
+header span{font-size:12px;display:block;margin-top:4px}
+nav{display:flex;justify-content:space-around;background:white;padding:13px 2px;position:sticky;top:65px}
+nav button{border:0;background:white;color:#c91420;font-weight:bold;font-size:13px}
+main{max-width:600px;margin:auto;padding:12px}
+h3{margin:12px 0}
+.stories{display:flex;gap:12px;overflow:auto;background:white;padding:14px;border-radius:12px}
+.story{min-width:65px;text-align:center;font-size:12px}
+.circle{width:55px;height:55px;border-radius:50%;background:#d71920;color:white;display:grid;place-items:center;font-size:22px;margin:auto auto 6px}
+.card{background:white;border-radius:12px;margin:14px 0;padding:14px}
+input,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;margin:7px 0}
+.action{background:#d71920;color:white;border:0;padding:11px 16px;border-radius:8px;font-weight:bold}
+.postmedia{width:100%;max-height:400px;object-fit:contain;background:#eee;margin-top:10px}
+.post{background:white;border-radius:12px;padding:14px;margin:14px 0}
+.muted{color:#777;font-size:13px}
+.bottom{background:white;padding:15px;text-align:center;color:#d71920;font-weight:bold}
+</style>
+</head>
+<body>
+<header>▶ Rajkumar Social
+<span>अपनी दुनिया, अपनी पहचान ❤️</span></header>
+
+<nav>
+<button onclick="show('home')">होम</button>
+<button onclick="show('shorts')">शॉर्ट्स</button>
+<button onclick="show('upload')">अपलोड +</button>
+<button onclick="show('live')">🔴 लाइव</button>
+<button onclick="show('profile')">प्रोफाइल</button>
+</nav>
+
+<main id="home">
+<h3>स्टोरी देखें ❤️</h3>
+<div class="stories">
+<div class="story"><div class="circle">+</div>आपकी स्टोरी</div>
+<div class="story"><div class="circle">👤</div>दोस्त</div>
+<div class="story"><div class="circle">❤️</div>Creator</div>
+<div class="story"><div class="circle">🎬</div>वीडियो</div>
+</div>
+
+<div class="card">
+<h3>क्या नया शेयर करेंगे?</h3>
+<textarea id="caption" placeholder="कुछ लिखिए..."></textarea>
+<input type="file" id="file" accept="image/*,video/*">
+<button class="action" onclick="publish()">पोस्ट शेयर करें</button>
+</div>
+
+<h3>आपकी फीड</h3>
+<div id="feed">
+<div class="post">
+<b>Rajkumar Social</b>
+<p>आपका स्वागत है! ❤️</p>
+<p class="muted">आपकी अपनी सोशल मीडिया दुनिया।</p>
+<button class="action" onclick="like(this)">❤️ लाइक 0</button>
+</div>
+</div>
+</main>
+
+<section id="shorts" hidden>
+<main><h3>🎬 शॉर्ट वीडियो</h3>
+<p>यहाँ छोटे वीडियो दिखेंगे। वीडियो अपलोड करने के लिए अपलोड पर जाएँ।</p></main>
+</section>
+
+<section id="upload" hidden>
+<main><h3>अपलोड करें</h3>
+<p>अपनी फोटो या वीडियो चुनकर पोस्ट करें।</p>
+<button class="action" onclick="show('home')">पोस्ट बनाएँ</button>
+</main>
+</section>
+
+<section id="live" hidden>
+<main><h3>🔴 लाइव स्ट्रीमिंग</h3>
+<p>लाइव स्ट्रीमिंग की सुविधा अगले वर्जन में सर्वर जोड़कर शुरू होगी।</p>
+</main>
+</section>
+
+<section id="profile" hidden>
+<main><h3>👤 Rajkumar Social प्रोफाइल</h3>
+<p>नाम: Rajkumar</p>
+<p>प्लेटफॉर्म: Rajkumar Social</p>
+<p>अपनी पहचान, अपनी दुनिया ❤️</p>
+</main>
+</section>
+
+<div class="bottom">Rajkumar Social © 2026</div>
+
+<script>
+function show(id){
+['home','shorts','upload','live','profile'].forEach(x=>{
+document.getElementById(x).hidden=x!==id;
+});
+}
+function like(btn){
+let n=Number(btn.dataset.likes||0)+1;
+btn.dataset.likes=n;
+btn.innerText='❤️ लाइक '+n;
+}
+function publish(){
+let text=document.getElementById('caption').value;
+let file=document.getElementById('file').files[0];
+if(!text&&!file){alert('पहले कुछ लिखें या फोटो/वीडियो चुनें');return;}
+let post=document.createElement('div');
+post.className='post';
+let title=document.createElement('b');
+title.innerText='Rajkumar Social';
+post.appendChild(title);
+if(text){
+let p=document.createElement('p');
+p.textContent=text;
+post.appendChild(p);
+}
+if(file){
+let url=URL.createObjectURL(file);
+let media=document.createElement(file.type.startsWith('video/')?'video':'img');
+media.src=url;
+media.className='postmedia';
+if(media.tagName==='VIDEO')media.controls=true;
+post.appendChild(media);
+}
+let btn=document.createElement('button');
+btn.className='action';
+btn.innerText='❤️ लाइक 0';
+btn.onclick=function(){like(btn)};
+post.appendChild(btn);
+document.getElementById('feed').prepend(post);
+document.getElementById('caption').value='';
+document.getElementById('file').value='';
+show('home');
+}
+</script>
+</body>
+</html>
